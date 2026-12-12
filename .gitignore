@@ -1,0 +1,10 @@
+.venv/
+.photo-sessions/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.DS_Store
+build/
+dist/

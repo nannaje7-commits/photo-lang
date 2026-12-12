@@ -1,0 +1,7 @@
+# A feathered local lift, retaining the original alpha coverage.
+fn lift(c, light) = c + (1 - c) * light
+let selection = ellipse(input, width(input)*0.48, height(input)*0.45, width(input)*0.32, height(input)*0.42, 18)
+export pixels(input,
+    lift(r, sample(selection,x,y,"r")*0.16),
+    lift(g, sample(selection,x,y,"r")*0.14),
+    lift(b, sample(selection,x,y,"r")*0.11))

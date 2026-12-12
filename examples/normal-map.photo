@@ -1,0 +1,15 @@
+# Derive a tangent-space normal map from image luma; strength controls surface slope.
+op normal_map(im, strength) {
+    let heights = plane(im, 0.2126*r + 0.7152*g + 0.0722*b)
+    let span = reduce(heights,"max") - reduce(heights,"min")
+    let gain = strength / (2 * max(span, 0.000001))
+    let dx = plane(heights, gain * (at(1,0) - at(-1,0)))
+    let dy = plane(heights, gain * (at(0,1) - at(0,-1)))
+    let inv = plane(dx, 1 / sqrt(1 + p*p + sample(dy,x,y)^2))
+    return pixels(im,
+        0.5 - 0.5 * sample(dx,x,y) * sample(inv,x,y),
+        0.5 - 0.5 * sample(dy,x,y) * sample(inv,x,y),
+        0.5 + 0.5 * sample(inv,x,y))
+}
+
+export normal_map(input, 2)

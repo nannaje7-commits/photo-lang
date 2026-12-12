@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-lang"
+version = "0.1.0"
+description = "A programmable floating-point raster engine and the Photo language"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "Pillow>=10.1"]
+
+[project.urls]
+Repository = "https://github.com/nannaje7-commits/photo-lang"
+
+[project.scripts]
+photo = "photo_lang.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["photo_lang*"]
